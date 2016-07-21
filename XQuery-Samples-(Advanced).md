@@ -144,7 +144,7 @@ modify (
   let $count := count($nodes)
   for $node in $nodes
   where $count > 1
-  order by $text ascending
+  order by $text descending
   return (
     delete node $node,
     insert node $node as first into $nodes
