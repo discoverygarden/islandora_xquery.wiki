@@ -114,9 +114,9 @@ return $input
 
 IF/THEN/ELSE (SIMPLE COMPARISON VIA IS)
 ---------------------------------------
+```xquery
 (: Add a comma to the end of every MODS 'topic' element except the last,
    to which, add a period :)
-```xquery
 xquery version "3.0" encoding "UTF-8";
 declare namespace mods="http://www.loc.gov/mods/v3";
 copy $input := .
