@@ -1,2 +1,2 @@
-[XQuery Samples](https://github.com/discoverygarden/islandora_xquery/wiki/XQuery-Samples)
-[XQuery Samples (Advanced)](https://github.com/discoverygarden/islandora_xquery/wiki/XQuery-Samples-(Advanced))
+* [XQuery Samples](https://github.com/discoverygarden/islandora_xquery/wiki/XQuery-Samples)
+* [XQuery Samples (Advanced)](https://github.com/discoverygarden/islandora_xquery/wiki/XQuery-Samples-(Advanced))
