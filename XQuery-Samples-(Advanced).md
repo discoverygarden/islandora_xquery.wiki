@@ -130,3 +130,25 @@ modify (
 )
 return $input
 ```
+
+COMPLETE FLWOR SAMPLE
+---------------------
+```xquery
+(: Reorder MODS 'topic' nodes alphabetically, descending, if there is more than
+   one of them :)
+xquery version "3.0" encoding "UTF-8";
+declare namespace mods="http://www.loc.gov/mods/v3";
+copy $input := .
+modify (
+  let $nodes := $input/mods:mods/mods:subject/mods:topic
+  let $count := count($nodes)
+  for $node in $nodes
+  where $count > 1
+  order by $text ascending
+  return (
+    delete node $node,
+    insert node $node as first into $nodes
+  )
+)
+return $input
+```
