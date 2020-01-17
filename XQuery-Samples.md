@@ -106,7 +106,7 @@ XQUERY FUNCTIONS - CONTAINS
 ---------------------------
 ```xquery
 (: Concatenate the string literal '-SUFFIX' onto the end of all @authority attributes
-   that contain the string literal 'marc :)
+   that contain the string literal 'marc' :)
 xquery version "3.0" encoding "UTF-8";
 declare namespace mods="http://www.loc.gov/mods/v3";
 copy $input := .
