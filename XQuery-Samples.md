@@ -117,3 +117,33 @@ modify (
 )
 return $input
 ```
+
+XQUERY FUNCTIONS - SUBSTRINGS
+--------------------------------------
+```xquery
+(: Replace the first occurrence of the word "flavour" in the mods:abstract with its US
+   counterpart "flavor" :)
+xquery version "3.0" encoding "UTF-8";
+declare namespace mods="http://www.loc.gov/mods/v3";
+copy $input := .
+modify (
+  for $element in $input/mods:mods/mods:abstract
+  where contains($element, "flavour")
+  return replace value of node $element with concat(substring-before($element, "flavour"), "flavor", substring-after($element, "flavour"))
+)
+return $input
+```
+
+XQUERY FUNCTIONS - TRANSLATE
+----------------------------
+```xquery
+(: Ensure mods:subject/mods:topic nodes only use lower-case letters :)
+xquery version "3.0" encoding "UTF-8";
+declare namespace mods="http://www.loc.gov/mods/v3";
+copy $input := .
+modify (
+  for $element in $input/mods:mods/mods:subject/mods:topic
+  return replace value of node $element with translate($element, 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz')
+)
+return $input
+```
